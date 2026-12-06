@@ -1,0 +1,33 @@
+name: Historia de Usuario / Spec
+description: Propuesta funcional alineada al Spec-Driven Development de Belleza-Ya
+title: "[FEAT] "
+labels: ["feature"]
+body:
+  - type: dropdown
+    id: fase
+    attributes:
+      label: Fase / Módulo
+      options:
+        - "Fase 1: Agenda y Reservas (tsrange)"
+        - "Fase 1: Fidelidad 5+1 y OTP"
+        - "Fase 1: Caja, Kardex y Comisiones"
+        - "Fase 1: Wompi y Membresías SaaS"
+        - "Fase 2: Domicilios y Marketplace"
+        - "Infraestructura / Seguridad / QA"
+    validations:
+      required: true
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo y Regla de Negocio
+      description: Describe el flujo operativo y el criterio de aceptación observable.
+    validations:
+      required: true
+  - type: checkboxes
+    id: gates
+    attributes:
+      label: Puertas de Calidad
+      options:
+        - label: Incluye aislamiento multi-tenant (tenant_id + RLS)
+        - label: Contempla idempotencia / concurrencia si muta saldo, stock o citas
+        - label: Respeta Habeas Data (Ley 1581 de 2012) si captura datos personales

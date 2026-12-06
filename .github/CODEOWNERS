@@ -1,0 +1,8 @@
+# Belleza-Ya — CODEOWNERS (Black Byte Sistems)
+* @Black-Bite-Sistems/developers
+
+/apps/api/ @Black-Bite-Sistems/backend
+/infra/db/ @Black-Bite-Sistems/backend
+/apps/web/ @Black-Bite-Sistems/frontend
+/packages/shared/ @Black-Bite-Sistems/backend @Black-Bite-Sistems/frontend
+/.github/ @Black-Bite-Sistems/developers

@@ -1,0 +1,57 @@
+name: CD — Production Release Pipeline
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cd-production
+  cancel-in-progress: false
+
+jobs:
+  production-release:
+    name: Build & Verify Production Release
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install, verify and build
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm run test
+          npm run build
+
+      - name: Upload production release bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: belleza-ya-prod-bundle
+          path: |
+            apps/api/dist
+            apps/web/dist
+            packages/shared/dist
+            infra/
+          retention-days: 14
+
+      - name: VPS Deploy Hook Status
+        env:
+          VPS_HOST: ${{ vars.VPS_HOST }}
+        run: |
+          if [ -z "$VPS_HOST" ]; then
+            echo "VPS_HOST variable not set yet. Artifact verified and ready for Ubuntu + Docker + Nginx rollout."
+          else
+            echo "Ready to deploy release to $VPS_HOST via SSH/Docker runner."
+          fi

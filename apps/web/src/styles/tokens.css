@@ -1,0 +1,28 @@
+/* Hallmark: theme: atelier | genre: editorial | shape: workbench | hero: stage */
+/* critique: limewash paper, deep umber ink, hairline rules, single cool slate focus/accent, no literal colors past :root */
+
+:root {
+  --color-paper: oklch(94.5% 0.010 76);
+  --color-paper-2: oklch(91.8% 0.013 74);
+  --color-ink: oklch(19% 0.024 52);
+  --color-ink-2: oklch(31% 0.018 54);
+  --color-muted: oklch(47% 0.014 60);
+  --color-rule: oklch(81% 0.011 70);
+  --color-accent: oklch(41% 0.075 248);
+  --color-accent-ink: oklch(96% 0.008 76);
+  --color-focus: oklch(50% 0.095 248);
+  --color-card: oklch(97.6% 0.007 82);
+  --color-card-edge: oklch(86% 0.012 72);
+  --font-display: "Sentient", Georgia, serif;
+  --font-body: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+  --space-sm: 0.75rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4.5rem;
+  --radius-pill: 3px;
+  --rule-hair: 1px;
+  --container-max: 72rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-short: 180ms;
+  --shadow-card: 0 0 0 1px oklch(30% 0.03 55 / 0.06), 3px 10px 24px -10px oklch(30% 0.03 55 / 0.16);
+}

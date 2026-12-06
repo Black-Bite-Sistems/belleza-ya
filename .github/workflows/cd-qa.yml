@@ -1,0 +1,48 @@
+name: CD — QA Staging Pipeline
+
+on:
+  push:
+    branches: [qa]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cd-qa
+  cancel-in-progress: true
+
+jobs:
+  staging-package:
+    name: Verify QA Staging Bundle
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install, test and build
+        run: |
+          npm ci
+          npm run typecheck
+          npm run test
+          npm run build
+
+      - name: Validate Compose staging topology
+        run: docker compose -f infra/docker-compose.yml config -q
+
+      - name: Upload build artifacts for QA VPS
+        uses: actions/upload-artifact@v4
+        with:
+          name: belleza-ya-qa-bundle
+          path: |
+            apps/api/dist
+            apps/web/dist
+            packages/shared/dist
+            infra/
+          retention-days: 7

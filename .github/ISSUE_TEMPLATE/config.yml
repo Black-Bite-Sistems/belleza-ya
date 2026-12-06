@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentación Técnica
+    url: https://github.com/Black-Bite-Sistems/belleza-ya/tree/main/docs
+    about: Consulta la arquitectura, esquema BD y flujo Git antes de abrir una incidencia.

@@ -1,0 +1,24 @@
+{
+  "name": "belleza-ya-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Belleza-Ya — Plataforma SaaS multi-tenant para barberías, peluquerías y belleza a domicilio.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=@belleza-ya/api",
+    "dev:web": "npm run dev --workspace=@belleza-ya/web",
+    "lint": "npm run build --workspace=@belleza-ya/shared && npm run lint --workspaces --if-present",
+    "typecheck": "npm run build --workspace=@belleza-ya/shared && npm run typecheck --workspaces --if-present",
+    "test": "npm run build --workspace=@belleza-ya/shared && npm run test --workspaces --if-present",
+    "build": "npm run build --workspace=@belleza-ya/shared && npm run build --workspace=@belleza-ya/api && npm run build --workspace=@belleza-ya/web"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
