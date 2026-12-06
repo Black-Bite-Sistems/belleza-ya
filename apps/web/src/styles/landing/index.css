@@ -1,0 +1,43 @@
+/* Portada de Belleza-Ya sobre Tailwind CSS 4.
+   - El @theme define la paleta y las tipografías: dan utilidades como bg-canvas, text-crema o font-display
+     para las pantallas nuevas (la PWA de reservas, agenda y caja).
+   - La coreografía de la portada (video atado al scroll, letras de neón, momento de afeitar) va en la capa
+     components: depende de variables que escribe el scroll (--k, --p, --d) y de calc() que no caben en clases
+     utilitarias. Por estar en una capa, cualquier utilidad de Tailwind puede ganarle si hace falta. */
+@import 'tailwindcss';
+@import './tokens.css' layer(components);
+@import './base.css' layer(components);
+@import './ambiente.css' layer(components);
+@import './piezas.css' layer(components);
+@import './navegacion.css' layer(components);
+@import './hero.css' layer(components);
+@import './desorden.css' layer(components);
+@import './como-funciona.css' layer(components);
+@import './funciones.css' layer(components);
+@import './pagos.css' layer(components);
+@import './precios.css' layer(components);
+@import './preguntas.css' layer(components);
+@import './cierre.css' layer(components);
+@import './pie.css' layer(components);
+@import './movimiento.css' layer(components);
+
+@theme {
+  --color-canvas: #140b12;
+  --color-panel: #21131e;
+  --color-panel-2: #2c1a27;
+  --color-neon-rojo: #ff3b46;
+  --color-neon-azul: #1fb6ff;
+  --color-acento: #ffd21f;
+  --color-acento-hover: #ffe066;
+  --color-crema: #f6eee6;
+  --color-suave: #c9b6c0;
+  --color-linea: #4a3142;
+  --color-linea-fuerte: #8a6a7e;
+  --color-tinta: #1b1005;
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --font-cuerpo: Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-etiqueta: 'Space Mono', ui-monospace, Consolas, monospace;
+  --font-tubo: 'Tilt Neon', 'Trebuchet MS', sans-serif;
+  --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-vaiven: cubic-bezier(0.65, 0, 0.35, 1);
+}

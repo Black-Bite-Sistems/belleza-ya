@@ -15,7 +15,7 @@ belleza-ya/
 ├── .github/                  # Workflows CI/CD, GitHub Pages, CODEOWNERS y plantillas
 ├── apps/
 │   ├── api/                  # Backend modular TypeScript (Clean Architecture + Anti-bots)
-│   └── web/                  # Frontend React + Vite + TypeScript (PWA / GitHub Pages)
+│   └── web/                  # Portada React + Vite + Tailwind CSS 4 + TypeScript (GitHub Pages)
 ├── packages/
 │   └── shared/               # Enums y contratos compartidos (@belleza-ya/shared)
 ├── infra/
@@ -40,6 +40,13 @@ Para levantar la API y el Frontend en desarrollo:
 ```powershell
 npm run dev:api
 npm run dev:web
+```
+
+La portada queda en `http://localhost:5173`. Para verla como en GitHub Pages (con la ruta `/belleza-ya/`):
+
+```powershell
+$env:VITE_BASE_PATH = "/belleza-ya/"; npm run build --workspace=@belleza-ya/web
+npx --workspace=@belleza-ya/web vite preview --base /belleza-ya/
 ```
 
 ## Flujo de Ramas (Estricto)

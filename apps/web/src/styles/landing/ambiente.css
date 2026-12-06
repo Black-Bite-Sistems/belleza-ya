@@ -1,0 +1,10 @@
+.amb{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--canvas)}
+.amb i{position:absolute;display:block;border-radius:50%;will-change:transform}
+.amb .r{left:-32vw;top:-18vh;width:80vw;height:80vw;background:radial-gradient(circle,rgba(255,59,70,.20) 0%,rgba(255,59,70,.07) 38%,rgba(255,59,70,0) 68%);animation:deriva-r 70s ease-in-out -12s infinite}
+.amb .a{right:-34vw;bottom:-30vh;width:86vw;height:86vw;background:radial-gradient(circle,rgba(31,182,255,.17) 0%,rgba(31,182,255,.06) 38%,rgba(31,182,255,0) 68%);animation:deriva-a 90s ease-in-out -30s infinite}
+@keyframes deriva-r{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(14vw,22vh) scale(1.18)}}
+@keyframes deriva-a{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-12vw,-18vh) scale(1.12)}}
+.amb .azulejo{position:absolute;inset:0;opacity:.5;background-image:linear-gradient(rgba(246,238,230,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(246,238,230,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 0%,transparent 80%);mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 0%,transparent 80%)}
+.amb .grano{position:absolute;inset:0;opacity:.11;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E")}
+.amb .mota{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(246,238,230,.5);left:var(--x);top:var(--y);animation:mota var(--t) linear var(--d) infinite}
+@keyframes mota{0%{transform:translate(0,0);opacity:0}12%{opacity:.5}88%{opacity:.35}100%{transform:translate(var(--mx),-26vh);opacity:0}}
