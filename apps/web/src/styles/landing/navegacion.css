@@ -1,23 +1,23 @@
-.nav{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;gap:28px;padding:14px var(--borde);transition:background-color .5s var(--e-out),transform .5s var(--e-out)}
-.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(20,11,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);opacity:0;transition:opacity .5s var(--e-out)}
+.nav{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;gap:24px;padding:14px var(--borde);transition:background-color .5s var(--e-out),transform .5s var(--e-out)}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(20,11,18,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);opacity:0;transition:opacity .5s var(--e-out)}
 .nav.solida::before{opacity:1}
 .marca{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:900 1.75rem/1 var(--display);letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
 .marca svg{width:34px;height:34px;transition:transform .6s var(--e-out)}
 .marca:hover svg{transform:rotate(-14deg)}
-.nav ul{display:flex;gap:26px;margin-left:auto}
-.nav ul a{position:relative;display:inline-flex;align-items:center;min-height:44px;font:400 .76rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--text-secondary);transition:color .3s var(--e-out)}
+.nav ul{display:flex;gap:clamp(14px,1.5vw,24px);margin-left:auto}
+.nav ul a{position:relative;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font:400 .76rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--text-secondary);transition:color .3s var(--e-out)}
 .nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--neon-rojo);box-shadow:0 0 8px var(--neon-rojo);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--e-out)}
-.nav ul a:hover{color:var(--text-primary)}
-.nav ul a:hover::after{transform:scaleX(1)}
+.nav ul a:hover,.nav ul a[aria-current="page"]{color:var(--text-primary)}
+.nav ul a:hover::after,.nav ul a[aria-current="page"]::after{transform:scaleX(1)}
 .menu-btn{display:none;margin-left:auto;width:48px;height:48px;border:1px solid var(--line-strong);border-radius:8px;background:rgba(20,11,18,.6);cursor:pointer;place-items:center}
 .menu-btn span{display:block;width:22px;height:2px;background:var(--text-primary);transition:transform .4s var(--e-out),opacity .3s var(--e-out)}
 .menu-btn span+span{margin-top:6px}
 .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
 .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-.menu{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:96px var(--borde) 40px;background:rgba(20,11,18,.97);opacity:0;visibility:hidden;transition:opacity .45s var(--e-out),visibility 0s .45s}
+.menu{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;justify-content:center;gap:4px;overflow-y:auto;padding:88px var(--borde) 32px;background:rgba(20,11,18,.97);opacity:0;visibility:hidden;transition:opacity .45s var(--e-out),visibility 0s .45s}
 .menu.abierto{opacity:1;visibility:visible;transition:opacity .45s var(--e-out),visibility 0s}
-.menu a:not(.btn){display:block;padding:8px 0;font:900 clamp(2.4rem,11vw,4rem)/1 var(--display);text-transform:uppercase;text-decoration:none;opacity:0;transform:translateX(-24px);transition:opacity .5s var(--e-out),transform .5s var(--e-out);transition-delay:calc(var(--i)*60ms)}
+.menu a:not(.btn){display:flex;align-items:center;min-height:44px;padding:6px 0;font:900 clamp(1.9rem,8.2vw,3.4rem)/1 var(--display);text-transform:uppercase;text-decoration:none;opacity:0;transform:translateX(-24px);transition:opacity .5s var(--e-out),transform .5s var(--e-out);transition-delay:calc(var(--i)*50ms)}
 .menu.abierto a:not(.btn){opacity:1;transform:none}
-.menu .btn{margin-top:26px;align-self:flex-start}
-@media (max-width:980px){.nav ul,.nav .btn{display:none}.menu-btn{display:grid}}
+.menu .btn{margin-top:20px;align-self:flex-start}
+@media (max-width:1140px){.nav ul,.nav .btn{display:none}.menu-btn{display:grid}}
