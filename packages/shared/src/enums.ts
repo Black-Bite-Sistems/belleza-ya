@@ -18,6 +18,8 @@ export type AppointmentStatus =
 
 export const PaymentMethod = {
   WOMPI: 'wompi',
+  NEQUI_BUSINESS: 'nequi_business',
+  NEQUI_STAFF: 'nequi_staff',
   CASH: 'cash',
 } as const;
 export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod];
@@ -44,6 +46,14 @@ export const InventoryMovementType = {
 } as const;
 export type InventoryMovementType =
   (typeof InventoryMovementType)[keyof typeof InventoryMovementType];
+
+export const ScheduleBlockReason = {
+  LUNCH: 'lunch',
+  WALK_IN: 'walk_in',
+  PERSONAL: 'personal',
+} as const;
+export type ScheduleBlockReason =
+  (typeof ScheduleBlockReason)[keyof typeof ScheduleBlockReason];
 
 export const MembershipPlanCode = {
   BASIC: 'basic',

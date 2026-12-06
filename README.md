@@ -16,12 +16,14 @@ belleza-ya/
 ├── .github/                  # Workflows CI/CD, GitHub Pages, CODEOWNERS y plantillas
 ├── apps/
 │   ├── api/                  # Backend modular TypeScript (Clean Architecture + Anti-bots)
-│   └── web/                  # Frontend React 19 + Vite + Tailwind CSS 4 + TypeScript (hoy: portada pública)
-│       ├── public/media/     # Video del hero e imágenes fijas (se publican tal cual)
+│   └── web/                  # Frontend React 19 + Vite + Tailwind CSS 4 + TypeScript (PWA: portada, reservas y panel)
+│       ├── public/           # Manifiesto PWA, Service Worker y media del hero
 │       └── src/
-│           ├── components/   # Una sección de la portada por archivo
+│           ├── components/   # Portada, panel cliente (#/reservar) y panel barbero/dueño (#/barbero)
+│           ├── pages/        # Vistas SPA mobile-first
+│           ├── services/     # Cliente API + modo muestra interactivo
 │           ├── landing/      # Hooks y utilidades de la portada (scroll, afeitar, entradas)
-│           └── styles/landing/  # Tema de Tailwind y estilos por sección
+│           └── styles/landing/  # Tema de Tailwind (@theme) y estilos por sección
 ├── packages/
 │   └── shared/               # Enums y contratos compartidos (@belleza-ya/shared)
 ├── infra/
@@ -55,9 +57,19 @@ $env:VITE_BASE_PATH = "/belleza-ya/"; npm run build --workspace=@belleza-ya/web
 npx --workspace=@belleza-ya/web vite preview --base /belleza-ya/
 ```
 
-## Portada Pública (`apps/web`)
+## Portada y Paneles Operativos (`apps/web`)
 
-Página de presentación para dueños de barbería, con una sola llamada a la acción: el formulario de interesados. Detalle funcional en [`docs/SPEC.md`](./docs/SPEC.md) (sección 3) y técnico en [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) (sección D).
+* **Portada (`#/`):** página de presentación para dueños de barbería, con una sola llamada a la acción: el formulario de interesados. Detalle funcional en [`docs/SPEC.md`](./docs/SPEC.md) y técnico en [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
+* **Panel del Cliente (`#/reservar` y `#/b/:slug`):** selección multi-tenant de negocio, servicios, barberos activos ese día (incluyendo al dueño si también motila), horarios libres en tiempo real, tarjeta de fidelidad `5 + 1`, pago Wompi / Nequi QR / efectivo y consentimiento Ley 1581.
+* **Panel del Barbero y Dueño (`#/barbero`):** gestión de quién motila hoy y turnos diarios, bloqueos en silla (walk-ins/almuerzo), cierre de caja con productos extra y propina, descuento automático de cobros en Nequi personal y PWA instalable en celular.
+
+## Visión de Escalabilidad y Expansión Regional
+
+1. **Multi-Vertical desde un Solo Frontend y Base Compartida:** la arquitectura multi-tenant (`tenant_id` + PostgreSQL RLS) aplica sin reescribir el núcleo a **barberías, estudios de maquillaje y uñas, spas, estudios de tatuajes y peluquerías caninas**. Cada comercio personaliza su logo, catálogo y una paleta curada sin duplicar frontends.
+2. **Extensibilidad por Comercio sin Alterar el Esquema (`JSONB`):** para necesidades particulares de un negocio específico (campos adicionales de ficha técnica, alergias, reglas de agenda o branding), se emplean columnas `JSONB` en PostgreSQL sin romper ni imponer cambios rígidos a los demás inquilinos.
+3. **Módulo de Logística y Domicilios ("Tipo Rappi"):** fase 2 orientada a servicios en casa (manicure, pedicure, maquillaje) y despacho de productos cosméticos o naturistas, conectada directamente con el Kardex de inventario y el cuadre de caja.
+4. **Empaquetado Multiplataforma (PWA, APK Android y Tauri `.exe`):** el mismo código React + Vite corre en navegador, se instala como PWA en teléfonos, puede empaquetarse como APK para Android y como ejecutable de escritorio ligero mediante **Tauri (Rust)** para locales con computador en recepción.
+5. **Suscripciones y Respaldo de Cobros:** las membresías validan estado en servidor (`trial` ➔ `active` ➔ `past_due` ➔ `suspended`) bloqueando el panel operativo al vencer sin borrar datos; como Wompi y Nequi depositan directo al comercio, el dueño siempre conserva respaldo en su cuenta bancaria/Wompi incluso si su suscripción expiró.
 
 * **Hero atado al scroll:** una navaja se abre con el scroll (`public/media/hero-scrub.mp4`, 6,5 MB) y cuatro mensajes acompañan el recorrido. En teléfonos, tablets en vertical y con movimiento reducido se muestra una imagen fija y el video no se descarga.
 * **Secciones:** el momento interactivo "afeitar el desorden" (mantener presionado), cómo funciona, funciones, pagos (Wompi, Nequi con QR y efectivo), precios (planes Básico y Pro, mensual o anual, con precio por anunciar), preguntas frecuentes y formulario.

@@ -8,13 +8,15 @@
 
 ## 2. Decisiones Críticas de Ingeniería
 
-### A. Aislamiento Multi-Tenant en Profundidad
+### A. Aislamiento Multi-Tenant en Profundidad y Turnos Diarios
 * Todas las tablas operativas contienen `tenant_id`.
-* Además del filtro en middleware a partir del JWT autenticado, `0002_operations_kardex_security.sql` activa **Row-Level Security (RLS)** usando `current_setting('app.current_tenant_id', true)` para impedir fugas entre comercios incluso ante consultas SQL directas.
+* Además de la verificación estricta en el middleware JWT (`req.auth.tenantId`), las migraciones `0002_operations_kardex_security.sql` y `0003_daily_roster_blocks_and_rls.sql` activan **Row-Level Security (RLS)** en todas las tablas usando `current_setting('app.current_tenant_id', true)`.
+* Los dueños (`owner`) cuentan con el campo `can_accept_appointments` para habilitarse como barberos activos dentro de `staff_daily_rosters` (quién motila cada fecha) y `staff_blocks` (bloqueos puntuales por walk-in o almuerzo con `EXCLUDE USING gist`).
+* `apps/api` usa Ports & Adapters (`IBarberStore`): ejecuta `PostgresStore` cuando existe `DATABASE_URL` o `MemoryStore` aislado por tenant en desarrollo/CI sin servidor PostgreSQL externo.
 
 ### B. Prevención de Cruces de Horario (Race Conditions)
-* Los bloques disponibles nunca se pre-almacenan; se calculan en tiempo real.
-* La restricción `EXCLUDE USING gist (tenant_id WITH =, staff_id WITH =, slot_range WITH &&) WHERE (status IN ('pending', 'confirmed'))` garantiza a nivel de motor de base de datos que dos clientes jamás reserven el mismo segundo para el mismo especialista.
+* Los bloques disponibles nunca se pre-almacenan; se calculan dinámicamente (`apps/api/src/domain/slots.ts`).
+* Las restricciones `EXCLUDE USING gist` sobre `appointments` y `staff_blocks` garantizan a nivel de motor de base de datos que dos clientes jamás reserven la misma hora para el mismo barbero ni sobre un bloqueo manual.
 
 ### C. Webhooks de Wompi e Idempotencia
 * El frontend nunca confirma una cita pagada por su cuenta.

@@ -7,12 +7,16 @@ Belleza-Ya digitaliza la operación diaria de **barberías, peluquerías y comer
 ## 2. Fases de Entrega
 
 ### Fase 1 — MVP Comercios en Local + Membresías SaaS
-1. **Agenda Dinámica sin Cruces:** cálculo de bloques libres según jornada del especialista menos bloqueos manuales y citas activas (`tsrange` con `EXCLUDE USING gist` en PostgreSQL 16).
-2. **Reserva Sin Fricción + Pagos:** enlace propio por negocio (`bellezaya.com/<slug>`), opción de pago en línea (**Wompi** con webhook firmado) o pago en efectivo en sitio (con opción de abono mínimo y protección anti-bot).
-3. **Operación en Silla & Caja:** registro de walk-ins, venta de productos adicionales al cierre y cálculo automático de comisiones por barbero/producto.
-4. **Kardex de Inventario & Snapshots:** tabla inmutable `inventory_movements` (`entry`, `sale`, `adjustment`) y congelación de `unit_sale_cents`, `unit_cost_cents` y `commission_bps_snapshot` en `invoice_items`.
-5. **Tarjeta de Fidelidad 5 + 1:** acumulación por teléfono dentro de cada tenant; 5 servicios completados habilitan el 6.º corte gratis mediante `loyalty_transactions` y validación OTP/PIN en silla para evitar suplantación.
-6. **Suscripciones SaaS:** gestión de planes (`plans` / `subscriptions`) con límites configurables en base de datos.
+1. **Roles Operativos del Negocio:**
+   * **Dueño / Barbero Principal (`owner`):** administra la barbería, define porcentajes de comisión por servicio/producto, activa quiénes motilan cada día (`staff_daily_rosters`) y puede habilitarse a sí mismo (`can_accept_appointments = true`) para recibir citas y atender en silla.
+   * **Barberos Ayudantes (`staff`):** consultan su agenda del día, bloquean espacios manuales (walk-in o almuerzo), cobran citas agregando productos/propina y revisan sus comisiones.
+   * **Cliente Final:** agenda desde el enlace propio (`#/b/<slug>`) sin crear cuenta, solo con nombre y celular de 10 dígitos.
+2. **Agenda Dinámica sin Cruces:** cálculo de bloques libres según turno diario del especialista menos bloqueos manuales (`staff_blocks`) y citas activas (`tsrange` con `EXCLUDE USING gist` en PostgreSQL).
+3. **Reserva Sin Fricción + Pagos:** enlace propio por negocio, pago en línea (**Wompi** opcional con webhook firmado), **Nequi con QR** (cuenta del negocio o personal del barbero, descontándose este último de su comisión) o efectivo en sitio.
+4. **Operación en Silla & Caja:** registro de walk-ins, venta de productos adicionales al cierre y cálculo automático de comisiones por barbero/producto.
+5. **Kardex de Inventario & Snapshots:** tabla inmutable `inventory_movements` (`entry`, `sale`, `adjustment`) y congelación de `unit_sale_cents`, `unit_cost_cents` y `commission_bps_snapshot` en `invoice_items`.
+6. **Tarjeta de Fidelidad 5 + 1:** acumulación por teléfono dentro de cada tenant; 5 servicios completados habilitan el 6.º corte gratis mediante `loyalty_transactions` y validación OTP/PIN o aplicación directa por el barbero en silla.
+7. **Suscripciones SaaS y PWA Móvil:** gestión de planes (`plans` / `subscriptions`) e interfaz mobile-first instalable (PWA / empaquetado Android APK).
 
 ### Fase 2 — Marketplace & Domicilios ("Tipo Rappi")
 1. Catálogo unificado de comercios (salones, manicure/pedicure a domicilio, distribuidoras de belleza y tiendas naturistas).
