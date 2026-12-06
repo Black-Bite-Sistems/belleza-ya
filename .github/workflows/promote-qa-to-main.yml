@@ -1,0 +1,42 @@
+name: CD — Promote qa to main
+
+on:
+  workflow_run:
+    workflows: ["CD — QA Staging Pipeline"]
+    branches: [qa]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: promote-qa-to-main
+  cancel-in-progress: false
+
+jobs:
+  promote-to-main:
+    name: Promote qa -> main
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')
+    steps:
+      - name: Checkout trusted default branch
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Open, verify CI+QA checks, approve, and merge PR qa -> main
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_AUTOMATION_TOKEN: ${{ secrets.PR_AUTOMATION_TOKEN }}
+          HEAD_BRANCH: qa
+          BASE_BRANCH: main
+          REQUIRED_CHECKS: "Lint, Typecheck, Tests & Build|Verify QA Staging Bundle"
+          AUTO_MERGE: ${{ vars.REQUIRE_PROD_APPROVAL == 'true' && 'false' || 'true' }}
+        run: node .github/scripts/promote-pr.mjs
