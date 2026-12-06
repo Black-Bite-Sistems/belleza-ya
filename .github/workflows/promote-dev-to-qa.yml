@@ -1,0 +1,42 @@
+name: CD — Promote development to qa
+
+on:
+  workflow_run:
+    workflows: ["CI — Validate Code, Tests & Build"]
+    branches: [development]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: promote-dev-to-qa
+  cancel-in-progress: false
+
+jobs:
+  promote-to-qa:
+    name: Promote development -> qa
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')
+    steps:
+      - name: Checkout trusted default branch
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Open, approve, and merge PR development -> qa
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_AUTOMATION_TOKEN: ${{ secrets.PR_AUTOMATION_TOKEN }}
+          HEAD_BRANCH: development
+          BASE_BRANCH: qa
+          REQUIRED_CHECKS: "Lint, Typecheck, Tests & Build"
+          AUTO_MERGE: "true"
+        run: node .github/scripts/promote-pr.mjs
