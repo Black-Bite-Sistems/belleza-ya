@@ -60,7 +60,7 @@ export function Funciones() {
     
           <article className="aviso av-fid rev" style={v({'--i': '4'})}>
             <h3>Tarjeta de fidelidad</h3>
-            <p>Un sello por cada corte. El corte gratis lo aplica el barbero en el local.</p>
+            <p>Cinco cortes y el sexto es gratis. Lo aplica el barbero en el local.</p>
             <TarjetaFidelidad />
           </article>
     

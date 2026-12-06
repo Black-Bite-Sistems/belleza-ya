@@ -52,7 +52,7 @@
 .av-fid .tarjeta{margin-top:22px}
 .tarjeta:hover{border-color:var(--text-primary);background:rgba(246,238,230,.07)}
 .tarjeta:active{transform:scale(.985)}
-.sellos{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.sellos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:300px}
 .sellos i{position:relative;aspect-ratio:1;border-radius:50%;border:2px dashed var(--line-strong)}
 .sellos i::after{content:"";position:absolute;inset:-2px;border-radius:50%;background:radial-gradient(circle,var(--neon-rojo) 0 38%,transparent 40% 52%,var(--neon-rojo) 54% 66%,transparent 68%);box-shadow:0 0 14px rgba(255,59,70,.6);opacity:0;transform:scale(1.7) rotate(-30deg);transition:opacity .2s linear,transform .5s var(--e-out)}
 .sellos i.puesto::after{opacity:1;transform:scale(1) rotate(-12deg)}

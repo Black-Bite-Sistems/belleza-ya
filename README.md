@@ -42,6 +42,13 @@ npm run dev:api
 npm run dev:web
 ```
 
+La portada queda en `http://localhost:5173`. Para verla como en GitHub Pages (con la ruta `/belleza-ya/`):
+
+```powershell
+$env:VITE_BASE_PATH = "/belleza-ya/"; npm run build --workspace=@belleza-ya/web
+npx --workspace=@belleza-ya/web vite preview --base /belleza-ya/
+```
+
 ## Flujo de Ramas (Estricto)
 
 `feat/*` / `fix/*` ➔ Pull Request a **`development`** ➔ **`qa`** ➔ **`main`** (producción).

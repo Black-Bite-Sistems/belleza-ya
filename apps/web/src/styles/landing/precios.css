@@ -14,6 +14,8 @@
 .pizarra dd{order:2;margin:0;color:var(--text-secondary);white-space:nowrap}
 .pizarra .cero dd{color:var(--text-primary);font-weight:700}
 .pizarra .total{margin-top:10px;padding-top:20px;border-top:1px solid var(--line-strong);font-size:clamp(.86rem,1.3vw,1.08rem)}
+.pizarra .total+.total{margin-top:0;padding-top:0;border-top:0}
+.pizarra.in dl div:nth-child(9){transition-delay:1.05s}
 .pizarra .total dd{color:#EAF8FF;text-shadow:0 0 .2em var(--neon-azul),0 0 .7em var(--neon-azul)}
 .precios-txt{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
 .chica{font:400 .78rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary)}
