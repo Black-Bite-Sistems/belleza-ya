@@ -1,0 +1,15 @@
+.sec:not(.viva) *,.sec:not(.viva) *::before,.sec:not(.viva) *::after{animation-play-state:paused!important}
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
+@media (pointer:coarse){.btn,.lnk,.nav ul a,.pie ul a{min-height:44px}.btn{display:inline-flex;align-items:center;justify-content:center}}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important;transition-delay:0s!important}
+  .rev,.paso .txt,.paso .vin,.medio,.pizarra dl div,.papel,.cita,.tirilla,.cierre{opacity:1!important;transform:none!important}
+  .neon .on{opacity:1!important}
+  .barras b{transform:scaleX(var(--v))!important}
+  .tubo{transform:none!important}
+  .hilo b{transform:none!important}
+  .paso .num{transform:none!important;color:var(--text-primary)}
+  .sello,.papel .cuadra{opacity:.9!important;transform:rotate(-12deg)!important}
+  .amb .mota{display:none}
+}

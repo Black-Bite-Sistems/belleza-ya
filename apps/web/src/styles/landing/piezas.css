@@ -1,0 +1,30 @@
+.eti{display:inline-flex;align-items:center;gap:10px;font:400 .74rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text-secondary)}
+.eti::before{content:"";width:26px;height:3px;border-radius:2px;background:var(--neon-rojo);box-shadow:0 0 10px var(--neon-rojo)}
+.eti.azul::before{background:var(--neon-azul);box-shadow:0 0 10px var(--neon-azul)}
+.tit{font:900 clamp(2.7rem,6.2vw,5.6rem)/.9 var(--display);text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance}
+.neon{position:relative;display:inline-block;font-family:var(--tubo);font-style:normal;font-weight:400;text-transform:none;letter-spacing:0;--nc:var(--neon-rojo);--nb:#FFF0F0}
+.neon.azul{--nc:var(--neon-azul);--nb:#EAF8FF}
+.neon .off{color:rgba(246,238,230,.07);-webkit-text-stroke:1px color-mix(in srgb,var(--nc) 46%,transparent)}
+.neon .on{position:absolute;left:0;top:0;color:var(--nb);text-shadow:0 0 .05em #fff,0 0 .16em var(--nc),0 0 .42em var(--nc),0 0 1em var(--nc);opacity:0}
+.sec .neon .on{transition:opacity .2s linear}
+.sec.in .neon .on{opacity:1;animation:prender 1.5s linear both,respirar 7s ease-in-out 1.5s infinite}
+@keyframes prender{0%{opacity:0}8%{opacity:.9}14%{opacity:.1}22%{opacity:.8}30%{opacity:.25}46%{opacity:1}100%{opacity:1}}
+@keyframes respirar{0%,100%{opacity:1}46%{opacity:.86}50%{opacity:.7}54%{opacity:.9}}
+
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 28px;border:0;cursor:pointer;background:var(--accent);color:var(--tinta);font:900 1.2rem/1 var(--display);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;text-shadow:none;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:transform .35s var(--e-out),background-color .35s var(--e-out)}
+.btn svg{width:18px;height:18px;transition:transform .35s var(--e-out)}
+.btn:hover{background:var(--accent-hover);transform:translateY(-3px)}
+.btn:hover svg{transform:translateX(4px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.chico{min-height:44px;padding:10px 20px;font-size:1.02rem}
+.lnk{position:relative;display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;color:var(--text-primary)}
+.lnk::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--neon-azul);transform:scaleX(.28);transform-origin:left;transition:transform .45s var(--e-out)}
+.lnk:hover::after{transform:scaleX(1)}
+
+.sec{position:relative;padding:clamp(88px,12vw,170px) var(--borde);scroll-margin-top:40px}
+.dentro{position:relative;max-width:1240px;margin:0 auto}
+.rev{opacity:0;transform:translateY(28px);transition:opacity .9s var(--e-out),transform .9s var(--e-out)}
+.rev.in{opacity:1;transform:none}
+.rev:not(.listo){transition-delay:calc(var(--i,0)*90ms)}
+.poste{background:repeating-linear-gradient(135deg,var(--neon-rojo) 0 10px,var(--text-primary) 10px 20px,var(--neon-azul) 20px 30px,var(--text-primary) 30px 40px)}
+.ejemplo{font:400 .7rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-secondary);opacity:.8}

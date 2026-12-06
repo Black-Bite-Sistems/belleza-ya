@@ -1,0 +1,22 @@
+.faq{display:grid;grid-template-columns:.9fr 1.25fr;gap:clamp(30px,6vw,100px);align-items:start}
+.faq-lado{position:sticky;top:110px;display:flex;flex-direction:column;gap:18px}
+.faq-navaja{position:relative;margin-top:14px;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.faq-navaja i{position:absolute;inset:-6%;background:url(/media/hero-ending.jpg) 78% 50%/cover;animation:flotar 16s ease-in-out -5s infinite}
+@keyframes flotar{0%,100%{transform:scale(1.02) translate(0,0)}50%{transform:scale(1.08) translate(-1.5%,1%)}}
+.q{border-top:1px solid var(--line)}
+.q:last-child{border-bottom:1px solid var(--line)}
+.q h3{font:inherit}
+.q button{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:72px;padding:20px 4px;border:0;background:none;cursor:pointer;text-align:left;font:900 clamp(1.35rem,2.1vw,1.85rem)/1.05 var(--display);text-transform:uppercase;letter-spacing:.01em;transition:color .3s var(--e-out)}
+.q button:hover{color:#fff}
+.q button i{position:relative;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong);transition:transform .5s var(--e-out),border-color .4s var(--e-out),background-color .4s var(--e-out)}
+.q button i::before,.q button i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;background:currentColor;transition:transform .5s var(--e-out)}
+.q button i::after{transform:rotate(90deg)}
+.q button[aria-expanded="true"] i{transform:rotate(180deg);border-color:var(--neon-azul);background:rgba(31,182,255,.12)}
+.q button[aria-expanded="true"] i::after{transform:rotate(0deg)}
+.r{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--e-out)}
+.r>div{overflow:hidden;visibility:hidden;transition:visibility 0s .6s}
+.r p{max-width:58ch;padding:0 60px 24px 4px;color:var(--text-secondary);opacity:0;transform:translateY(-8px);transition:opacity .5s var(--e-out),transform .5s var(--e-out)}
+.q.abierta .r{grid-template-rows:1fr}
+.q.abierta .r>div{visibility:visible;transition:visibility 0s}
+.q.abierta .r p{opacity:1;transform:none;transition-delay:.12s}
+@media (max-width:900px){.faq{grid-template-columns:1fr}.faq-lado{position:static}.faq-navaja{display:none}.r p{padding-right:10px}}

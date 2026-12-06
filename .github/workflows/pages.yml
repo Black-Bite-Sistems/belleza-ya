@@ -33,6 +33,7 @@ jobs:
       - name: Build shared contracts and web frontend
         env:
           VITE_BASE_PATH: /belleza-ya/
+          VITE_WHATSAPP_NUMERO: ${{ vars.VITE_WHATSAPP_NUMERO }}
         run: |
           npm run build --workspace=@belleza-ya/shared
           npm run build --workspace=@belleza-ya/web
