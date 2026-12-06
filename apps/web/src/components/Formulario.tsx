@@ -6,8 +6,8 @@ import { useRef, useState, type FormEvent } from 'react';
 import { v } from '../landing/estilo.js';
 import { Flecha } from './Iconos.js';
 
-/** Número con indicativo y solo dígitos, por ejemplo 573001234567. Vacío = página de muestra. */
-const WHATSAPP = '';
+/** Número con indicativo y solo dígitos (573001234567), desde VITE_WHATSAPP_NUMERO. Vacío = página de muestra. */
+const WHATSAPP = (import.meta.env.VITE_WHATSAPP_NUMERO ?? '').replace(/\D/g, '');
 
 type Campo = 'nombre' | 'barberia' | 'cel';
 type Errores = Partial<Record<Campo | 'acepto', string>>;
