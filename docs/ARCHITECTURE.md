@@ -27,3 +27,5 @@
 * **Hero fijo:** con cinco condiciones (pantallas de hasta 720 px, tablets y pantallas táctiles en vertical, teléfonos de lado y movimiento reducido) se muestra una imagen fija y el video no se descarga. Las cinco condiciones están escritas igual en `hero.css` y en `useHeroScrub.ts` y se reevalúan en vivo.
 * **Accesibilidad:** navegación con enlace para saltar al contenido, encabezados reales, el video decorativo fuera del lector de pantalla, foco visible, áreas táctiles de 44 px y movimiento reducido respetado en las dos direcciones con la página abierta.
 * **Rutas:** todo archivo de `public/` se pide con `import.meta.env.BASE_URL`, porque GitHub Pages sirve el sitio en `/belleza-ya/`.
+* **Configuración:** Vite lee el `.env` de la raíz del monorepo (`envDir`) y solo pasa al navegador las variables `VITE_*`. La portada usa `VITE_WHATSAPP_NUMERO` (número que recibe el formulario); en GitHub Pages llega desde la variable del repositorio del mismo nombre.
+* **Contratos:** los planes de la sección de precios salen de `MembershipPlanCode` y `BillingInterval` de `@belleza-ya/shared`, la misma fuente que usa la API.
