@@ -15,7 +15,7 @@ belleza-ya/
 ├── .github/                  # Workflows CI/CD, GitHub Pages, CODEOWNERS y plantillas
 ├── apps/
 │   ├── api/                  # Backend modular TypeScript (Clean Architecture + Anti-bots)
-│   └── web/                  # Frontend React + Vite + TypeScript (PWA / GitHub Pages)
+│   └── web/                  # Portada React + Vite + Tailwind CSS 4 + TypeScript (GitHub Pages)
 ├── packages/
 │   └── shared/               # Enums y contratos compartidos (@belleza-ya/shared)
 ├── infra/
