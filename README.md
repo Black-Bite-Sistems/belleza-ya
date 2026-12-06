@@ -4,8 +4,8 @@ Plataforma SaaS multi-tenant para **peluquerías, barberías y servicios de bell
 
 ## Enlaces del Ecosistema
 
-* **Repositorio:** https://github.com/Black-Bite-Sistems/belleza-ya
-* **Portal Web (GitHub Pages):** https://black-bite-sistems.github.io/belleza-ya/
+* **Repositorio:** https://github.com/Black-Byte-Sistems/belleza-ya
+* **Portal Web (GitHub Pages):** https://black-byte-sistems.github.io/belleza-ya/
 * **Tablero:** proyecto "Belleza-Ya — Kanban & Roadmap" de la organización (issues por fase).
 * **Documentación Técnica:** [`docs/SPEC.md`](./docs/SPEC.md) · [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) · [`docs/SECURITY_HABEAS_DATA.md`](./docs/SECURITY_HABEAS_DATA.md) · [`docs/GIT_FLOW_AND_CI_CD.md`](./docs/GIT_FLOW_AND_CI_CD.md)
 
